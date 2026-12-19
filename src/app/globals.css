@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-playfair: "Playfair Display";
+  --font-handwriting: "Caveat";
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-hand: var(--font-handwriting), cursive;
+}
+
+.vintage-paper-bg {
+  background-color: #efe1c6;
+  background-image:
+    radial-gradient(ellipse at center, rgba(255, 249, 236, 0.55) 0%, rgba(214, 187, 142, 0.45) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 88, 46, 0.03) 0px,
+      rgba(120, 88, 46, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.postcard-stamp-frame {
+  position: relative;
+  padding: 12px;
+  background-color: #f8eed8;
+  background-image: radial-gradient(circle at 8px 8px, #efe1c6 4px, transparent 4.5px);
+  background-size: 16px 16px;
+  background-position: -8px -8px;
+  box-shadow:
+    0 12px 28px -10px rgba(31, 20, 14, 0.28),
+    0 4px 10px -4px rgba(31, 20, 14, 0.14);
+}
+
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #6b1116 0px,
+    #6b1116 11px,
+    #f8eed8 11px,
+    #f8eed8 17px,
+    #113325 17px,
+    #113325 28px,
+    #c9983e 28px,
+    #c9983e 33px,
+    #f8eed8 33px,
+    #f8eed8 39px
+  );
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.5), 110vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  border-radius: 9999px;
+  background-color: rgba(255, 253, 248, 0.75);
+  box-shadow: 0 0 6px rgba(255, 250, 238, 0.65);
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
